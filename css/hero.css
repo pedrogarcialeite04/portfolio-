@@ -1,0 +1,135 @@
+/* HERO / TYPEWRITER */
+.hero-container { 
+    display: flex; align-items: center; justify-content: space-between; 
+    margin-bottom: 30px; position: relative; z-index: 2; 
+    gap: 30px; width: 100%; height: auto; min-height: 40vh; 
+}
+
+.hero-text-block { 
+    flex: 1; min-width: 0; display: flex; 
+    flex-direction: column; justify-content: center; 
+}
+
+.glitch-text {
+    font-family: var(--font-display); 
+    font-size: clamp(2.5rem, 5vw, 4.5rem); 
+    line-height: 1.1; font-weight: 800; text-transform: uppercase;
+    background: linear-gradient(to right, #fff, #aaa); 
+    -webkit-background-clip: text; color: transparent;
+    display: block; padding: 2px 0;
+}
+
+.glitch-text.sub { 
+    color: transparent; 
+    -webkit-text-stroke: 1px rgba(255,255,255,0.4); 
+    background: none; 
+}
+
+.hero-desc { 
+    font-size: 1.1rem;
+    color: #cccccc;
+    max-width: 600px;
+    margin: 0 auto 30px auto;
+    line-height: 1.6;
+}
+
+.hero-cta-container { 
+    margin-top: 25px; 
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.contact-trigger {
+    background: var(--neon-primary); color: black; border: none;
+    padding: 12px 28px; font-family: var(--font-display); font-weight: 700;
+    border-radius: 50px; cursor: pointer; transition: 0.3s;
+    box-shadow: 0 0 20px rgba(255,255,255,0.15);
+    display: inline-flex; align-items: center; gap: 10px; font-size: 0.9rem;
+}
+
+.contact-trigger:hover { 
+    transform: scale(1.05); 
+    background: var(--neon-secondary); 
+}
+
+.secondary-cta {
+    background: transparent;
+    border-radius: 50px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: var(--neon-primary);
+    padding: 10px 24px;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: 0.3s;
+}
+
+.secondary-cta:hover {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: var(--neon-secondary);
+}
+
+/* HERO CENTRALIZADO + TYPEWRITER */
+.hero-container.centered-hero {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    width: 100%;
+    min-height: 50vh; /* Garante destaque vertical */
+    padding: 0 20px; /* Margem de segurança para não colar na borda no celular */
+}
+
+.hero-text-block {
+    width: 100%;
+    max-width: 900px; /* Impede que o texto fique largo demais em monitores ultrawide */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Container do título para segurar a altura */
+.typing-container {
+    min-height: 120px; /* Altura reserva para o texto não empurrar o layout quando apagar */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+    flex-wrap: wrap; /* Permite quebre linha se necessário no mobile */
+}
+
+/* O Texto Animado */
+#typewriter-text {
+    font-family: var(--font-display);
+    /* CLAMP: O segredo para não vazar da tela */
+    font-size: clamp(1.5rem, 4vw, 3.5rem); 
+    font-weight: 800;
+    color: white;
+    margin: 0;
+    line-height: 1.1;
+    text-transform: uppercase;
+    display: inline; /* Mantém na mesma linha do cursor */
+}
+
+/* O Cursor Piscante */
+.cursor {
+    display: inline-block;
+    font-size: clamp(2rem, 5vw, 5rem);
+    color: var(--neon-secondary);
+    font-weight: 100;
+    margin-left: 5px;
+    animation: blink 0.8s infinite;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}

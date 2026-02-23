@@ -1,0 +1,554 @@
+:root {
+    --bg-void: #030305;
+    --neon-primary: #ffffff;
+    --neon-accent: #6f00ff; /* Electric Violet */
+    --neon-secondary: #00f3ff; /* Cyan */
+    --neon-cyan: #00f3ff; /* Alias para compatibilidade */
+    --glass-surface: rgba(20, 20, 25, 0.6); /* Cor mais sólida e uniforme */
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --font-display: 'Syne', sans-serif;
+    --font-body: 'Inter', sans-serif;
+    --easing: cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+/* Scrollbar Oculta */
+html, body, .view, .gallery-container, .social-list, .timeline-container {
+    scrollbar-width: none; -ms-overflow-style: none;
+}
+::-webkit-scrollbar { display: none; width: 0px; background: transparent; }
+
+body {
+    background-color: var(--bg-void);
+    /* Se tiver a imagem 'plano.jpg', ela aparece. Se não, fica o fundo escuro. */
+    background-image: linear-gradient(rgba(19, 19, 19, 0.9), rgba(19, 19, 19, 0.9)), url('/img/plano.jpg');
+    background-size: cover; background-position: center; background-attachment: fixed;
+    color: var(--neon-primary); font-family: var(--font-body);
+    height: 100dvh; width: 100vw; overflow: hidden; position: relative; cursor: default;
+}
+
+#canvas-container { position: fixed; inset: 0; z-index: -1; mix-blend-mode: screen; opacity: 0.6; }
+.vignette-overlay { position: fixed; inset: 0; pointer-events: none; z-index: 0; background: radial-gradient(circle at center, transparent 30%, #000 100%); }
+
+/* --- LAYOUT --- */
+.main-layout {
+    position: relative; z-index: 10; height: 100dvh; display: flex; flex-direction: column;
+    padding: 2vh 3vw; max-width: 100vw;
+}
+
+.top-nav {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 12px 25px; border-radius: 100px;
+    background: var(--glass-surface); backdrop-filter: blur(15px);
+    border: 1px solid var(--glass-border); flex-shrink: 0; 
+}
+.logo { font-family: var(--font-display); font-weight: 800; font-size: 1.4rem; letter-spacing: -1px; }
+.blink { animation: blink 1s infinite; color: var(--neon-secondary); }
+@keyframes blink { 50% { opacity: 0; } }
+
+.status-badge {
+    font-size: 0.7rem; font-weight: 600; display: flex; align-items: center; gap: 8px;
+    border: 1px solid rgba(0, 255, 0, 0.3); padding: 5px 12px; border-radius: 20px;
+    background: rgba(0, 255, 0, 0.1); color: #adffad;
+}
+.status-dot { width: 6px; height: 6px; background: #00ff00; border-radius: 50%; box-shadow: 0 0 8px #00ff00; }
+
+.content-wrapper { flex: 1; position: relative; overflow: hidden; margin-top: 20px; width: 100%; }
+
+/* --- VIEWS --- */
+.view {
+    position: absolute; inset: 0; display: none; opacity: 0;
+    flex-direction: column; overflow-y: auto; 
+    padding: 10px 5px 60px 5px;
+}
+.view.active { display: flex; opacity: 1; z-index: 5; }
+
+/* === HERO === */
+.hero-container { display: flex; align-items: center; justify-content: space-between; margin-bottom: 30px; position: relative; z-index: 2; gap: 30px; width: 100%; height: auto; min-height: 40vh; }
+.hero-text-block { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: center; }
+
+.profile-frame {
+    width: clamp(180px, 22vw, 320px); aspect-ratio: 1 / 1; flex-shrink: 0;
+    border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; overflow: hidden; position: relative;
+    border: 3px solid var(--neon-secondary);
+    box-shadow: 0 0 30px rgba(0, 243, 255, 0.2), inset 0 0 20px rgba(0, 243, 255, 0.1);
+    animation: blobMorph 8s ease-in-out infinite; transition: transform 0.3s;
+}
+.profile-frame:hover { transform: scale(1.05); }
+.profile-img { width: 100%; height: 100%; object-fit: cover; }
+@keyframes blobMorph {
+    0%, 100% { border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; }
+    50% { border-radius: 50% 50% 33% 67% / 55% 27% 73% 45%; }
+}
+
+.glitch-text {
+    font-family: var(--font-display); 
+    font-size: clamp(2.5rem, 5vw, 4.5rem); 
+    line-height: 1.1; font-weight: 800; text-transform: uppercase;
+    background: linear-gradient(to right, #fff, #aaa); -webkit-background-clip: text; color: transparent;
+    display: block; padding: 2px 0;
+}
+.glitch-text.sub { color: transparent; -webkit-text-stroke: 1px rgba(255,255,255,0.4); background: none; }
+.hero-desc { font-size: 1rem; color: #999; margin-top: 15px; max-width: 450px; line-height: 1.5; }
+
+.hero-cta-container { margin-top: 25px; }
+.contact-trigger {
+    background: var(--neon-primary); color: black; border: none;
+    padding: 12px 28px; font-family: var(--font-display); font-weight: 700;
+    border-radius: 50px; cursor: pointer; transition: 0.3s;
+    box-shadow: 0 0 20px rgba(255,255,255,0.15);
+    display: inline-flex; align-items: center; gap: 10px; font-size: 0.9rem;
+}
+.contact-trigger:hover { transform: scale(1.05); background: var(--neon-secondary); }
+
+/* CARDS */
+.holo-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 15px; margin-top: auto; }
+.holo-card {
+    background: var(--glass-surface);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(15px);
+    border-radius: 16px; padding: 22px;
+    position: relative; overflow: hidden;
+    transition: transform 0.4s var(--easing), border-color 0.4s, background 0.4s;
+    display: flex; flex-direction: column; justify-content: space-between;
+    cursor: pointer; min-height: 180px;
+}
+.holo-card:hover { transform: translateY(-5px); border-color: var(--neon-secondary); background: rgba(30, 30, 40, 0.7); }
+.big-card { grid-column: span 1; background: linear-gradient(135deg, var(--glass-surface), rgba(0,243,255,0.05)); }
+
+.card-content { position: relative; z-index: 2; height: 100%; display: flex; flex-direction: column; justify-content: space-between; }
+.icon-huge { font-size: 2.2rem; color: var(--neon-secondary); }
+.card-number { font-family: var(--font-display); font-size: 2.5rem; opacity: 0.08; position: absolute; top: -10px; right: 0; }
+.card-bottom h3 { font-family: var(--font-display); font-size: 1.2rem; margin-bottom: 5px; }
+.arrow-btn { width: 32px; height: 32px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.3); display: flex; align-items: center; justify-content: center; margin-top: 10px; transition: 0.3s; font-size: 0.9rem;}
+.holo-card:hover .arrow-btn { background: var(--neon-secondary); border-color: var(--neon-secondary); color: black; transform: rotate(-45deg); }
+
+/* === GALLERY COM SETAS CORRIGIDAS === */
+.section-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-shrink: 0; }
+.section-header-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; width: 100%; flex-wrap: wrap; gap: 15px; }
+.back-btn { background: none; border: 1px solid var(--glass-border); color: rgba(255,255,255,0.7); padding: 8px 18px; border-radius: 20px; font-family: var(--font-display); transition: 0.3s; cursor: pointer; display: flex; align-items: center; gap: 8px; font-size: 0.85rem;}
+.back-btn:hover { background: white; color: black; }
+
+.gallery-wrapper.relative { position: relative; height: 100%; display: flex; align-items: center; }
+
+.gallery-container {
+    display: flex; gap: 25px; 
+    overflow-x: auto; 
+    /* Aumentei padding lateral para as setas não ficarem em cima do conteúdo */
+    padding: 10px 60px 30px 60px;
+    height: 100%; 
+    align-items: center;
+    scroll-behavior: smooth;
+    flex: 1;
+}
+
+/* ESTILO DAS SETAS DE NAVEGAÇÃO (POSIÇÃO CORRIGIDA) */
+.gallery-nav {
+    position: absolute; top: 50%; transform: translateY(-50%); z-index: 20;
+    width: 50px; height: 50px; border-radius: 50%;
+    background: rgba(10, 10, 12, 0.6); /* Fundo mais transparente */
+    border: 1px solid rgba(255,255,255,0.2);
+    color: white; font-size: 1.5rem;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; transition: 0.3s; backdrop-filter: blur(5px);
+}
+.gallery-nav:hover { background: var(--neon-secondary); color: black; border-color: var(--neon-secondary); box-shadow: 0 0 20px rgba(0, 243, 255, 0.4); }
+/* Trazendo as setas para dentro da tela */
+.gallery-nav.prev { left: 10px; }
+.gallery-nav.next { right: 10px; }
+
+.gallery-item {
+    width: clamp(300px, 35vw, 500px); flex-shrink: 0; 
+    display: flex; flex-direction: column; gap: 12px;
+}
+
+.video-preview {
+    width: 100%; aspect-ratio: 16 / 9; 
+    border-radius: 12px; overflow: hidden; position: relative;
+    border: 1px solid var(--glass-border); background: #050505;
+}
+.video-preview video { width: 100%; height: 100%; object-fit: cover; transition: 0.5s; opacity: 0.7; }
+.video-preview:hover video { transform: scale(1.03); opacity: 1; }
+
+.hover-overlay {
+    position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+    background: rgba(0,0,0,0.3); opacity: 0; transition: 0.3s; cursor: pointer;
+}
+.hover-overlay span { font-family: var(--font-display); font-weight: 800; font-size: 1rem; letter-spacing: 1px; border: 1px solid white; padding: 8px 16px; backdrop-filter: blur(5px); }
+.video-preview:hover .hover-overlay { opacity: 1; }
+
+.project-details h3 { font-family: var(--font-display); font-size: 1.1rem; margin-bottom: 3px; }
+.tech-tags span { font-size: 0.65rem; padding: 3px 8px; border: 1px solid rgba(255,255,255,0.15); margin-right: 4px; border-radius: 4px; display: inline-block; color: rgba(255,255,255,0.7); }
+
+/* === NOVA SOCIAL GRID (CARDS 3D) === */
+.social-grid-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* Responsivo automático */
+    gap: 30px;
+    width: 100%;
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 5vw 100px 5vw;
+    perspective: 1000px; /* Essencial para o efeito 3D */
+}
+
+.holo-social-card {
+    position: relative;
+    height: 300px; /* Altura fixa para uniformidade */
+    background: rgba(20, 20, 25, 0.4);
+    border-radius: 20px;
+    text-decoration: none;
+    overflow: hidden;
+    transform-style: preserve-3d; /* Permite elementos saltarem para fora */
+    transition: transform 0.1s ease-out; /* Movimento fluido via JS */
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+/* Camada de Vidro e Borda */
+.holo-border {
+    position: absolute;
+    inset: 0;
+    border-radius: 20px;
+    padding: 2px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.1), transparent 80%);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    pointer-events: none;
+}
+
+.holo-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    z-index: 2;
+    transform: translateZ(40px); /* Traz o conteúdo para frente (efeito 3D) */
+}
+
+/* Ícones Gigantes e Brilhantes */
+.logo-3d {
+    font-size: 5rem;
+    color: var(--neon-primary);
+    filter: drop-shadow(0 0 15px rgba(255, 255, 255, 0.3));
+    transition: 0.3s;
+}
+
+.card-info {
+    text-align: center;
+}
+
+.card-info h3 {
+    font-family: var(--font-display);
+    font-size: 1.8rem;
+    color: white;
+    margin-bottom: 5px;
+    letter-spacing: 1px;
+}
+
+.card-info p {
+    font-size: 0.9rem;
+    color: var(--neon-secondary);
+    font-weight: 500;
+    text-transform: uppercase;
+    opacity: 0.7;
+}
+
+/* Scanner Line (Efeito Cyberpunk) */
+.scanner-line {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 5px;
+    background: var(--neon-secondary);
+    opacity: 0.5;
+    box-shadow: 0 0 15px var(--neon-secondary);
+    animation: scan 3s linear infinite;
+    display: none; /* Só aparece no hover */
+}
+@keyframes scan {
+    0% { top: -10%; opacity: 0; }
+    50% { opacity: 1; }
+    100% { top: 110%; opacity: 0; }
+}
+
+/* Background Glow */
+.glow-bg {
+    position: absolute;
+    width: 150px; height: 150px;
+    background: var(--neon-accent);
+    filter: blur(80px);
+    opacity: 0;
+    transition: 0.5s;
+    z-index: 0;
+}
+
+/* === INTERAÇÃO HOVER === */
+.holo-social-card:hover {
+    border-color: var(--neon-secondary);
+    box-shadow: 0 0 30px rgba(0, 243, 255, 0.15);
+}
+
+.holo-social-card:hover .logo-3d {
+    transform: scale(1.1) translateZ(20px);
+    color: var(--neon-secondary);
+    filter: drop-shadow(0 0 25px var(--neon-secondary));
+}
+
+.holo-social-card:hover .scanner-line {
+    display: block;
+}
+
+.holo-social-card:hover .glow-bg {
+    opacity: 0.3;
+}
+
+/* === MOBILE RESPONSIVO === */
+@media(max-width: 768px) {
+    .social-grid-container {
+        grid-template-columns: 1fr; /* Um card por linha */
+        padding: 0 20px 120px 20px;
+        gap: 20px;
+    }
+    
+    .holo-social-card {
+        height: 220px; /* Menor altura no mobile */
+    }
+    
+    .logo-3d {
+        font-size: 3.5rem;
+    }
+}
+
+/* TIMELINE */
+.timeline-container { display: flex; flex-direction: column; gap: 15px; padding: 0 5px 40px 5px; overflow-y: auto; }
+.time-block { display: grid; grid-template-columns: 90px 1fr; gap: 15px; align-items: flex-start; }
+.year { font-family: var(--font-display); font-size: 1rem; color: var(--neon-secondary); padding-top: 20px; }
+.time-card { padding: 20px; border-radius: 16px; border: 1px solid var(--glass-border); transition: 0.3s; background: var(--glass-surface); }
+.time-card:hover { border-color: var(--neon-secondary); background: rgba(30, 30, 40, 0.8); }
+.cv-btn { display: inline-flex; align-items: center; gap: 8px; background: rgba(111, 0, 255, 0.1); border: 1px solid var(--neon-accent); color: var(--neon-primary); padding: 10px 22px; border-radius: 50px; font-family: var(--font-display); font-weight: 700; text-decoration: none; transition: 0.3s; font-size: 0.9rem; }
+.cv-btn:hover { background: var(--neon-accent); color: white; box-shadow: 0 0 25px rgba(111, 0, 255, 0.4); transform: translateY(-2px); }
+
+/* MODALS */
+.fullscreen-modal { position: fixed; inset: 0; background: rgba(0,0,0,0.95); z-index: 100; display: flex; flex-direction: column; align-items: center; justify-content: center; opacity: 0; pointer-events: none; transition: 0.5s; }
+.fullscreen-modal.open { opacity: 1; pointer-events: all; }
+.close-modal { position: absolute; top: 25px; right: 25px; background: none; border: none; color: white; font-size: 1.8rem; cursor: pointer; transition: 0.3s; z-index: 101; }
+.close-modal:hover { transform: rotate(90deg); color: var(--neon-secondary); }
+.cinema-content { width: 90%; height: 85%; position: relative; display: flex; flex-direction: column; }
+#cinema-title { font-family: var(--font-display); margin-bottom: 15px; font-size: clamp(1.2rem, 2.5vw, 2rem); text-align: center; }
+.video-frame { width: 100%; flex: 1; border: 1px solid #222; position: relative; background: black; border-radius: 12px; overflow: hidden; }
+.video-frame video { width: 100%; height: 100%; object-fit: contain; }
+.interaction-layer { position: absolute; inset: 0; background: rgba(0,0,0,0.85); display: none; align-items: center; justify-content: center; }
+.interaction-layer.active { display: flex; }
+.interaction-box { text-align: center; border: 1px solid var(--neon-secondary); padding: 30px; background: #050505; border-radius: 16px; }
+.int-btns { display: flex; gap: 15px; margin-top: 20px; justify-content: center; }
+.btn-neon { background: var(--neon-secondary); border: none; padding: 10px 25px; font-weight: bold; cursor: pointer; border-radius: 50px; color: black; }
+.btn-outline { background: transparent; border: 1px solid white; color: white; padding: 10px 25px; cursor: pointer; border-radius: 50px; }
+.contact-center { text-align: center; width: 90%; max-width: 350px; }
+.whatsapp-btn { background: #25D366; color: white; border: none; padding: 12px 25px; border-radius: 50px; font-weight: bold; margin-top: 20px; cursor: pointer; width: 100%; display: block; font-size: 1rem; box-shadow: 0 5px 15px rgba(37, 211, 102, 0.3); }
+
+/* =========================================
+   MOBILE RESPONSIVE (CELULAR)
+========================================= */
+@media(max-width: 900px) {
+    .main-layout { padding: 0; padding-top: 70px; }
+    .view { padding: 15px; padding-bottom: 90px; }
+    .top-nav { position: fixed; top: 0; left: 0; width: 100%; border-radius: 0 0 20px 20px; background: rgba(10, 10, 12, 0.98); z-index: 50; padding: 12px 20px; }
+    .status-badge { display: none; }
+
+    /* HERO MOBILE */
+    .hero-container { flex-direction: column-reverse; text-align: center; gap: 15px; justify-content: center; min-height: auto; margin-bottom: 20px; }
+    .hero-text-block { width: 100%; align-items: center; }
+    .glitch-text { font-size: 10vw; }
+    .holo-grid { display: flex; flex-direction: column; width: 100%; gap: 12px; }
+    .holo-card { min-height: 140px; padding: 20px; }
+    .card-number { font-size: 2rem; }
+
+    /* GALLERY MOBILE (Horizontal com "Imã") */
+    .hide-mobile { display: none !important; } /* Esconde setas */
+
+    .gallery-wrapper.relative { 
+        display: block; 
+        height: auto; 
+        width: 100vw; /* Garante largura total */
+        margin-left: -20px; /* Compensa o padding do body para colar na borda */
+    }
+
+    .gallery-container {
+        display: flex;
+        flex-direction: row; /* Volta a ser lado a lado */
+        overflow-x: auto; /* Permite rolagem lateral */
+        gap: 15px;
+        padding: 0 20px 30px 20px; /* Espaço nas pontas */
+        
+        /* A MÁGICA DO SCROLL SNAP */
+        scroll-snap-type: x mandatory; 
+        -webkit-overflow-scrolling: touch; /* Rolagem suave no iPhone */
+        scroll-padding: 20px;
+    }
+
+    .gallery-item { 
+        width: 85vw; /* O Card ocupa 85% da tela (dá para ver a pontinha do próximo) */
+        flex-shrink: 0; 
+        scroll-snap-align: center; /* O card sempre para no meio da tela */
+        display: flex;
+        flex-direction: column;
+    }
+
+    .video-preview { 
+        aspect-ratio: 16/9;
+        border-radius: 12px;
+        background: #111; /* Cor de fundo caso a imagem demore a carregar */
+    }
+    
+    /* Ajuste para o vídeo cobrir tudo */
+    .video-preview video {
+        object-fit: cover;
+    }
+
+    /* SOCIAL MOBILE */
+    .social-list { padding: 0 5px 30px 5px; }
+    .s-name { font-size: 8vw; }
+    .social-row { flex-direction: column; align-items: flex-start; gap: 8px; }
+    .s-arrow { align-self: flex-end; opacity: 1; font-size: 1.2rem; }
+
+    /* MODAL MOBILE */
+    .cinema-content { width: 100%; height: 100%; padding: 50px 0; background: black; }
+    .close-modal { top: 15px; right: 15px; }
+    .time-block { grid-template-columns: 1fr; gap: 5px; }
+    .year { padding-top: 0; font-size: 0.9rem; }
+}
+
+/* Ajusta o overlay do destaque para centralizar os botões */
+.gallery-item .video-preview .hover-overlay.highlight-overlay {
+    background: rgba(0, 0, 0, 0.7); /* Fundo um pouco mais escuro para contraste */
+    backdrop-filter: blur(2px); /* Um leve desfoque para sofisticação */
+}
+
+/* Container para os dois botões */
+.overlay-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px; /* Espaço entre os botões */
+    width: 80%; /* Largura dos botões em relação ao card */
+    max-width: 220px;
+}
+
+/* Estilo Base dos Botões Neon */
+.btn-neon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 20px;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.85rem;
+    text-decoration: none;
+    border-radius: 4px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+    letter-spacing: 1px;
+    border: 2px solid transparent;
+}
+
+/* Botão Primário (ACESSAR SITE) - Sólido e Chamativo */
+.btn-neon.primary {
+    background: var(--neon-cyan);
+    color: #ffffff;
+    box-shadow: 0 0 15px rgba(0, 247, 255, 0.3);
+}
+
+.btn-neon.primary:hover {
+    background: #131313;
+    box-shadow: 0 0 25px rgba(0, 247, 255, 0.6);
+    transform: translateY(-2px);
+}
+
+/* Botão Secundário (EXIBIR VÍDEO) - Outline/Transparente */
+.btn-neon.secondary {
+    background: transparent;
+    border-color: var(--neon-cyan);
+    color: var(--neon-cyan);
+}
+
+.btn-neon.secondary:hover {
+    background: rgba(0, 247, 255, 0.1);
+    box-shadow: inset 0 0 10px rgba(0, 247, 255, 0.2);
+    transform: translateY(-2px);
+}
+
+/* --- CORREÇÃO DO LAYOUT (CENTRALIZADO E RESPONSIVO) --- */
+.hero-container.centered-hero {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    width: 100%;
+    min-height: 50vh; /* Garante destaque vertical */
+    padding: 0 20px; /* Margem de segurança para não colar na borda no celular */
+}
+
+.hero-text-block {
+    width: 100%;
+    max-width: 900px; /* Impede que o texto fique largo demais em monitores ultrawide */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Container do título para segurar a altura */
+.typing-container {
+    min-height: 120px; /* Altura reserva para o texto não empurrar o layout quando apagar */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+    flex-wrap: wrap; /* Permite quebre linha se necessário no mobile */
+}
+
+/* O Texto Animado */
+#typewriter-text {
+    font-family: var(--font-display);
+    /* CLAMP: O segredo para não vazar da tela */
+    font-size: clamp(1.5rem, 4vw, 3.5rem); 
+    font-weight: 800;
+    color: white;
+    margin: 0;
+    line-height: 1.1;
+    text-transform: uppercase;
+    display: inline; /* Mantém na mesma linha do cursor */
+}
+
+/* O Cursor Piscante */
+.cursor {
+    display: inline-block;
+    font-size: clamp(2rem, 5vw, 5rem);
+    color: var(--neon-secondary);
+    font-weight: 100;
+    margin-left: 5px;
+    animation: blink 0.8s infinite;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+
+/* Ajuste fino na descrição */
+.hero-desc {
+    font-size: 1.1rem;
+    color: #cccccc;
+    max-width: 600px;
+    margin: 0 auto 30px auto;
+    line-height: 1.6;
+}
+
+/* Foco visível para acessibilidade */
+button:focus-visible,
+a:focus-visible {
+    outline: 2px solid var(--neon-secondary);
+    outline-offset: 2px;
+}

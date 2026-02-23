@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PEDRO GARCIA | CREATIVE ENGINEER</title>
+    
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="canvas-container"></div>
+    <div class="vignette-overlay"></div>
+
+    <div class="main-layout">
+        
+        <header class="top-nav glass-panel">
+            <div class="logo">PG <span class="blink">DEV</span></div>
+            <div class="status-badge">
+                <span class="status-dot"></span> DISPONIVEL PARA TRABALHO !
+            </div>
+        </header>
+
+        <main class="content-wrapper">
+            
+            <section id="dashboard" class="view active">
+    
+    <div class="hero-container centered-hero">
+        <div class="hero-text-block">
+            <div class="typing-container">
+                <h1 id="typewriter-text"></h1><span class="cursor">|</span>
+            </div>
+            
+            <p class="hero-desc">
+                Transformo ideias em produtos digitais de alta performance: SaaS, dashboards e experiências web focadas em conversão e resultado para o negócio.
+            </p>
+            
+            <div class="hero-cta-container">
+                <button id="cta-btn" class="contact-trigger" onclick="openContact()">
+                    FALAR SOBRE UM PROJETO <i class="ph ph-paper-plane-right"></i>
+                </button>
+                <button class="secondary-cta" onclick="switchTab('projects')">
+                    VER PROJETOS EM AÇÃO <i class="ph ph-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+    </div> 
+    <div class="holo-grid">
+        <div class="holo-card big-card magnetic-hover" onclick="switchTab('projects')">
+            <div class="card-bg-anim"></div>
+            <div class="card-content">
+                <div class="card-top">
+                    <i class="ph ph-code-block icon-huge"></i>
+                    <span class="card-number">01</span>
+                </div>
+                <div class="card-bottom">
+                    <h3>PROJETOS</h3>
+                    <p>Explore meus sistemas atuais.</p>
+                    <div class="arrow-btn"><i class="ph ph-arrow-right"></i></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="holo-card magnetic-hover" onclick="switchTab('trajectory')">
+            <div class="card-content">
+                <div class="card-top">
+                    <i class="ph ph-git-commit icon-huge"></i>
+                    <span class="card-number">02</span>
+                </div>
+                <div class="card-bottom">
+                    <h3>TRAJETÓRIA</h3>
+                    <p>Minha trajetória até agora.</p>
+                    <div class="arrow-btn"><i class="ph ph-arrow-right"></i></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="holo-card magnetic-hover" onclick="switchTab('social')">
+            <div class="card-content">
+                <div class="card-top">
+                    <i class="ph ph-share-network icon-huge"></i>
+                    <span class="card-number">03</span>
+                </div>
+                <div class="card-bottom">
+                    <h3>REDES SOCIAIS</h3>
+                    <p>Acompanhe mais de perto.</p>
+                    <div class="arrow-btn"><i class="ph ph-arrow-right"></i></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</section>
+
+            <section id="projects" class="view">
+                <div class="section-header">
+                    <button class="back-btn" onclick="switchTab('dashboard')"><i class="ph ph-arrow-left"></i> VOLTAR</button>
+                    <h2>MEUS PROJETOS</h2>
+                </div>
+
+                <div class="gallery-wrapper relative">
+                    <button class="gallery-nav prev hide-mobile" id="prevBtn"><i class="ph ph-caret-left"></i></button>
+                    
+                    <div class="gallery-container" id="galleryContainer">
+    
+    <div class="gallery-item">
+    <div class="video-preview">
+        <div class="highlight-badge">
+            <i class="ph ph-star-four-fill"></i> PROJETO DESTAQUE
+        </div>
+        
+        <video 
+            loop 
+            muted 
+            playsinline 
+            preload="none" 
+            poster="img/pgflow.png" 
+            onmouseover="this.play()" 
+            onmouseout="this.pause()"
+        >
+            <source src="videos/pgflow.mp4" type="video/mp4">
+        </video>
+        
+        <div class="hover-overlay highlight-overlay">
+            <div class="overlay-actions">
+                <a href="https://pgflow.vercel.app/" target="_blank" class="btn-neon primary">
+                    <i class="ph ph-globe"></i> ACESSAR SITE
+                </a>
+                
+                <button onclick="openCinema('videos/pgflow.mp4', 'PG FLOW')" class="btn-neon secondary">
+                    <i class="ph ph-play-circle"></i> EXPANDIR 
+                </button>
+            </div>
+        </div>
+    </div>
+    <div class="project-details">
+        <h3>PG FLOW</h3>
+        <p>SaaS financeiro para fluxo de caixa e visão executiva.</p>
+    </div>
+</div>
+
+    <div class="gallery-item">
+        <div class="video-preview">
+           <video 
+            loop 
+            muted 
+            playsinline 
+            preload="none" 
+            poster="img/theze.png" 
+            onmouseover="this.play()" 
+            onmouseout="this.pause()"
+        > 
+                <source src="videos/video-theze.mp4" type="video/mp4">
+            </video>
+            <div class="hover-overlay" onclick="openCinema('videos/video-theze.mp4', 'SISTEMA THEZE')">
+                <span>EXPANDIR</span>
+            </div>
+        </div>
+        <div class="project-details">
+            <h3>SISTEMA THEZE</h3>
+            <p>ERP agrícola completo para gestão de fazendas e operações.</p>
+        </div>
+    </div>
+
+    <div class="gallery-item">
+        <div class="video-preview">
+            <video 
+            loop 
+            muted 
+            playsinline 
+            preload="none" 
+            poster="img/posto.png" 
+            onmouseover="this.play()" 
+            onmouseout="this.pause()"
+        >
+                <source src="videos/video-posto.mp4" type="video/mp4">
+            </video>
+            <div class="hover-overlay" onclick="openCinema('videos/video-posto.mp4', 'APP POSTO')">
+                <span>EXPANDIR</span>
+            </div>
+        </div>
+        <div class="project-details">
+            <h3>APP POSTO</h3>
+            <p>App mobile para gestão e fidelização em postos de combustível.</p>
+        </div>
+    </div>
+    
+    <div class="gallery-item">
+        <div class="video-preview">
+            <video 
+            loop 
+            muted 
+            playsinline 
+            preload="none" 
+            poster="img/robo.jpg" 
+            onmouseover="this.play()" 
+            onmouseout="this.pause()"
+        >
+                <source src="videos/Minhas financias Interativo - Google Chrome 2026-01-22 08-23-14.mp4" type="video/mp4">
+            </video>
+            <div class="hover-overlay" onclick="openCinema('videos/Minhas financias Interativo - Google Chrome 2026-01-22 08-23-14.mp4', 'FINANÇAS')">
+                <span>EXPANDIR</span>
+            </div>
+        </div>
+        <div class="project-details">
+            <h3>FINANÇAS</h3>
+            <p>Dashboard SaaS para métricas e saúde financeira em tempo real.</p>
+        </div>
+    </div>
+
+    <div class="gallery-item">
+        <div class="video-preview">
+            <video 
+            loop 
+            muted 
+            playsinline 
+            preload="none" 
+            poster="img/val.png" 
+            onmouseover="this.play()" 
+            onmouseout="this.pause()"
+        >
+                <source src="videos/Valquiria & Marco - Google Chrome 2026-01-26 13-41-58.mp4" type="video/mp4">
+            </video>
+            <div class="hover-overlay" onclick="openCinema('videos/Valquiria & Marco - Google Chrome 2026-01-26 13-41-58.mp4', 'CONVITE')">
+                <span>EXPANDIR</span>
+            </div>
+        </div>
+        <div class="project-details">
+            <h3>CASAMENTO</h3>
+            <p>Experiência interativa para convites digitais personalizados.</p>
+        </div>
+    </div>
+    
+    <div class="gallery-item">
+        <div class="video-preview">
+            <video 
+            loop 
+            muted 
+            playsinline 
+            preload="none" 
+            poster="img/land.png" 
+            onmouseover="this.play()" 
+            onmouseout="this.pause()"
+        >
+                <source src="videos/THEZE _ Cinematic Experience - Google Chrome 2026-01-23 15-48-05.mp4" type="video/mp4">
+            </video>
+            <div class="hover-overlay" onclick="openCinema('videos/THEZE _ Cinematic Experience - Google Chrome 2026-01-23 15-48-05.mp4', 'LANDING PAGE')">
+                <span>EXPANDIR</span>
+            </div>
+        </div>
+        <div class="project-details">
+            <h3>LANDING PAGE</h3>
+            <p>Landing page cinematográfica com foco em storytelling.</p>
+        </div>
+    </div>
+
+</div>
+
+                    <button class="gallery-nav next hide-mobile" id="nextBtn"><i class="ph ph-caret-right"></i></button>
+                </div>
+            </section>
+
+            <section id="trajectory" class="view">
+                <div class="section-header-row">
+                    <button class="back-btn" onclick="switchTab('dashboard')"><i class="ph ph-arrow-left"></i> VOLTAR</button>
+                    <a href="curriculo/curriculo.pdf" target="_blank" class="cv-btn magnetic-hover">VER MEU CURRÍCULO <i class="ph ph-file-pdf"></i></a>
+                </div>
+                <h2 class="section-title">TIMELINE</h2>
+                <div class="timeline-container">
+                    <div class="time-block">
+                        <div class="year">ATUAL</div>
+                        <div class="time-card glass-panel">
+                            <h3>THEZE AGRÍCOLA</h3>
+                            <p class="role-text">ASSISTENTE DE ESCRITORIO E FULL STACK DEV</p>
+                            <p class="desc">Desenvolvimento de sistemas para o setor agricola, Assistencia de escritorio. </p>
+                        </div>
+                    </div>
+                    <div class="time-block">
+                        <div class="year">CURSANDO</div>
+                        <div class="time-card glass-panel">
+                            <h3>UNIRP</h3>
+                            <p class="role-text">GRADUAÇÃO</p>
+                            <p class="desc">Ciência da Computação. Focado em desenvolvimento de softwares.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="social" class="view">
+                <div class="section-header">
+                    <button class="back-btn" onclick="switchTab('dashboard')"><i class="ph ph-arrow-left"></i> VOLTAR</button>
+                    <h2>CONTATOS</h2>
+                </div>
+
+                <!-- NOVO GRID DE CARDS 3D -->
+                <div class="social-grid-container">
+                    
+                    <!-- GITHUB CARD -->
+                    <a href="https://github.com/pedrogarcialeite04" target="_blank" class="holo-social-card" data-tilt>
+                        <div class="holo-border"></div>
+                        <div class="holo-content">
+                            <i class="ph ph-github-logo logo-3d"></i>
+                            <div class="card-info">
+                                <h3>GITHUB</h3>
+                                <p>Code & Repos</p>
+                            </div>
+                            <div class="scanner-line"></div>
+                        </div>
+                        <div class="glow-bg"></div>
+                    </a>
+
+                    <!-- LINKEDIN CARD -->
+                    <a href="https://www.linkedin.com/in/pedrogarcia-tech/" target="_blank" class="holo-social-card" data-tilt>
+                        <div class="holo-border"></div>
+                        <div class="holo-content">
+                            <i class="ph ph-linkedin-logo logo-3d"></i>
+                            <div class="card-info">
+                                <h3>LINKEDIN</h3>
+                                <p>Profissional</p>
+                            </div>
+                            <div class="scanner-line"></div>
+                        </div>
+                        <div class="glow-bg"></div>
+                    </a>
+
+                    <!-- INSTAGRAM CARD -->
+                    <a href="https://www.instagram.com/pedrocadev" target="_blank" class="holo-social-card" data-tilt>
+                        <div class="holo-border"></div>
+                        <div class="holo-content">
+                            <i class="ph ph-instagram-logo logo-3d"></i>
+                            <div class="card-info">
+                                <h3>INSTAGRAM</h3>
+                                <p>Bastidores</p>
+                            </div>
+                            <div class="scanner-line"></div>
+                        </div>
+                        <div class="glow-bg"></div>
+                    </a>
+
+                    <!-- TIKTOK CARD -->
+                    <a href="https://www.tiktok.com/@pedrogarciadev" target="_blank" class="holo-social-card" data-tilt>
+                        <div class="holo-border"></div>
+                        <div class="holo-content">
+                            <i class="ph ph-tiktok-logo logo-3d"></i>
+                            <div class="card-info">
+                                <h3>TIKTOK</h3>
+                                <p>Conteúdo Tech</p>
+                            </div>
+                            <div class="scanner-line"></div>
+                        </div>
+                        <div class="glow-bg"></div>
+                    </a>
+
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <div id="cinema-modal" class="fullscreen-modal"><button class="close-modal" onclick="closeCinema()"><i class="ph ph-x"></i></button><div class="cinema-content"><h2 id="cinema-title">TITULO</h2><div class="video-frame"><video id="main-player" controls><source src="" type="video/mp4"></video></div><div id="interaction-overlay" class="interaction-layer"><div class="interaction-box"><h3>CONTINUAR NAVEGANDO?</h3><div class="int-btns"><button class="btn-neon" onclick="resumeVideo()">SIM</button><button class="btn-outline" onclick="closeCinema()">NÃO</button></div></div></div></div></div>
+    <div id="contact-modal" class="fullscreen-modal glass-bg"><button class="close-modal" onclick="closeContact()"><i class="ph ph-x"></i></button><div class="contact-center"><h2>VAMOS CONVERSAR?</h2><p>Estou disponível para transformar sua ideia em código.</p><button class="whatsapp-btn" onclick="window.open('https://wa.me/5517996239598', '_blank')">CHAMAR NO WHATSAPP</button></div></div>
+
+    <!-- Script principal (cérebro) -->
+    <script type="module" src="script.js"></script>
+</body>
+</html>

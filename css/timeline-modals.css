@@ -1,0 +1,25 @@
+/* TIMELINE */
+.timeline-container { display: flex; flex-direction: column; gap: 15px; padding: 0 5px 40px 5px; overflow-y: auto; }
+.time-block { display: grid; grid-template-columns: 90px 1fr; gap: 15px; align-items: flex-start; }
+.year { font-family: var(--font-display); font-size: 1rem; color: var(--neon-secondary); padding-top: 20px; }
+.time-card { padding: 20px; border-radius: 16px; border: 1px solid var(--glass-border); transition: 0.3s; background: var(--glass-surface); }
+.time-card:hover { border-color: var(--neon-secondary); background: rgba(30, 30, 40, 0.8); }
+.cv-btn { display: inline-flex; align-items: center; gap: 8px; background: rgba(111, 0, 255, 0.1); border: 1px solid var(--neon-accent); color: var(--neon-primary); padding: 10px 22px; border-radius: 50px; font-family: var(--font-display); font-weight: 700; text-decoration: none; transition: 0.3s; font-size: 0.9rem; }
+.cv-btn:hover { background: var(--neon-accent); color: white; box-shadow: 0 0 25px rgba(111, 0, 255, 0.4); transform: translateY(-2px); }
+
+/* MODALS */
+.fullscreen-modal { position: fixed; inset: 0; background: rgba(0,0,0,0.95); z-index: 100; display: flex; flex-direction: column; align-items: center; justify-content: center; opacity: 0; pointer-events: none; transition: 0.5s; }
+.fullscreen-modal.open { opacity: 1; pointer-events: all; }
+.close-modal { position: absolute; top: 25px; right: 25px; background: none; border: none; color: white; font-size: 1.8rem; cursor: pointer; transition: 0.3s; z-index: 101; }
+.close-modal:hover { transform: rotate(90deg); color: var(--neon-secondary); }
+.cinema-content { width: 90%; height: 85%; position: relative; display: flex; flex-direction: column; }
+#cinema-title { font-family: var(--font-display); margin-bottom: 15px; font-size: clamp(1.2rem, 2.5vw, 2rem); text-align: center; }
+.video-frame { width: 100%; flex: 1; border: 1px solid #222; position: relative; background: black; border-radius: 12px; overflow: hidden; }
+.video-frame video { width: 100%; height: 100%; object-fit: contain; }
+.interaction-layer { position: absolute; inset: 0; background: rgba(0,0,0,0.85); display: none; align-items: center; justify-content: center; }
+.interaction-layer.active { display: flex; }
+.interaction-box { text-align: center; border: 1px solid var(--neon-secondary); padding: 30px; background: #050505; border-radius: 16px; }
+.int-btns { display: flex; gap: 15px; margin-top: 20px; justify-content: center; }
+.btn-outline { background: transparent; border: 1px solid white; color: white; padding: 10px 25px; cursor: pointer; border-radius: 50px; }
+.contact-center { text-align: center; width: 90%; max-width: 350px; }
+.whatsapp-btn { background: #25D366; color: white; border: none; padding: 12px 25px; border-radius: 50px; font-weight: bold; margin-top: 20px; cursor: pointer; width: 100%; display: block; font-size: 1rem; box-shadow: 0 5px 15px rgba(37, 211, 102, 0.3); }
